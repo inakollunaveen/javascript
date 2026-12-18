@@ -1,0 +1,43 @@
+/*Task 4: Asynchronous JavaScript – Order Delivery System
+Level 4 – Advanced Callback
+Now we'll move one step closer to industry-level JavaScript.
+
+Real-world scenario: Imagine ordering food through Swiggy.
+
+The process:
+1. Customer places an order.
+2. Restaurant prepares the food.
+3. Delivery partner picks up the order.
+4. Food gets delivered.
+In real applications, these operations take time. JavaScript handles such operations using asynchronous techniques.
+Your challenge
+Create two functions:
+
+Function 1: placeOrder(orderName, callback)
+- Accept an order name.
+- Execute the callback with "Your [orderName] order is confirmed".
+Function 2: showOrderStatus(message)
+
+- Print the received message.
+Expected output
+Your Biryani order is confirmed
+Your Pizza order is confirmed
+*/
+placeOrder("Biryani", callback);
+placeOrder("Pizza", callback);
+placeOrder("", callback);
+
+
+function callback(msg){
+    console.log(msg);
+}
+function placeOrder(name,status){
+    if (name){
+        let k="Your "+name+" order is confirmed";
+        status(k);
+    }
+    else{
+        
+        status("Please provide a valid order name.");
+    }
+}
